@@ -1,0 +1,917 @@
+{
+  "repository": "https://github.com/jhy/jsoup.git",
+  "commit": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+  "build_and_tests_passed": true,
+  "total_smells_detected": 101,
+  "smells": [
+    {
+      "file": "org\\jsoup\\Connection.java",
+      "rule": "UnnecessaryModifier",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 76,
+      "endline": 76,
+      "description": "Unnecessary modifier 'final' on method 'hasBody': the method is already in a final class"
+    },
+    {
+      "file": "org\\jsoup\\helper\\AuthenticationHandler.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 75,
+      "endline": 75,
+      "description": "Unnecessary qualifier 'Authenticator': 'setDefault' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\helper\\CookieUtil.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 92,
+      "endline": 92,
+      "description": "Unnecessary qualifier 'CookieUtil': 'asUri' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\helper\\DataUtil.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 143,
+      "endline": 143,
+      "description": "Unnecessary qualifier 'DataUtil': 'detectCharsetForStreamParser' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\helper\\DataUtil.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 160,
+      "endline": 160,
+      "description": "Useless parentheses around `stream.read() == 0x1f && stream.read() == 0x8b`."
+    },
+    {
+      "file": "org\\jsoup\\helper\\DataUtil.java",
+      "rule": "EmptyCatchBlock",
+      "ruleset": "Error Prone",
+      "priority": "3",
+      "beginline": 388,
+      "endline": 390,
+      "description": "Avoid empty catch blocks"
+    },
+    {
+      "file": "org\\jsoup\\helper\\HttpConnection.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 882,
+      "endline": 882,
+      "description": "Unnecessary qualifier 'Method': 'HEAD' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\helper\\HttpConnection.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 882,
+      "endline": 882,
+      "description": "Unnecessary qualifier 'Method': 'HEAD' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\helper\\HttpConnection.java",
+      "rule": "CollapsibleIfStatements",
+      "ruleset": "Design",
+      "priority": "3",
+      "beginline": 973,
+      "endline": 973,
+      "description": "This if statement could be combined with its parent"
+    },
+    {
+      "file": "org\\jsoup\\helper\\HttpConnection.java",
+      "rule": "EmptyCatchBlock",
+      "ruleset": "Error Prone",
+      "priority": "3",
+      "beginline": 1174,
+      "endline": 1176,
+      "description": "Avoid empty catch blocks"
+    },
+    {
+      "file": "org\\jsoup\\helper\\Regex.java",
+      "rule": "UnnecessaryImport",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 5,
+      "endline": 5,
+      "description": "Unused import 'java.lang.reflect.InvocationTargetException'"
+    },
+    {
+      "file": "org\\jsoup\\helper\\Regex.java",
+      "rule": "EmptyCatchBlock",
+      "ruleset": "Error Prone",
+      "priority": "3",
+      "beginline": 81,
+      "endline": 83,
+      "description": "Avoid empty catch blocks"
+    },
+    {
+      "file": "org\\jsoup\\helper\\W3CDom.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 104,
+      "endline": 104,
+      "description": "Useless parentheses around `new W3CDom().fromJsoup(in)`."
+    },
+    {
+      "file": "org\\jsoup\\helper\\W3CDom.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 309,
+      "endline": 309,
+      "description": "Unnecessary qualifier 'org.w3c.dom': 'Node' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\helper\\W3CDom.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 310,
+      "endline": 310,
+      "description": "Unnecessary qualifier 'W3CDom': 'SourceProperty' is already in scope because it is declared in an enclosing type"
+    },
+    {
+      "file": "org\\jsoup\\helper\\W3CDom.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 365,
+      "endline": 365,
+      "description": "Unnecessary qualifier 'org.jsoup.nodes': 'Comment' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\helper\\W3CDom.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 366,
+      "endline": 366,
+      "description": "Unnecessary qualifier 'org.jsoup.nodes': 'XmlDeclaration' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\helper\\W3CDom.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 429,
+      "endline": 429,
+      "description": "Unnecessary qualifier 'org.jsoup.nodes': 'CDataNode' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\helper\\W3CDom.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 447,
+      "endline": 447,
+      "description": "Unnecessary qualifier 'org.jsoup.nodes': 'XmlDeclaration' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\internal\\ControllableInputStream.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 301,
+      "endline": 301,
+      "description": "Useless parentheses around `dur > timeout`."
+    },
+    {
+      "file": "org\\jsoup\\internal\\CssMatching.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 220,
+      "endline": 220,
+      "description": "Unnecessary qualifier 'Normalizer': 'asciiLowerCase' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\internal\\CssMatching.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 220,
+      "endline": 220,
+      "description": "Unnecessary qualifier 'Normalizer': 'asciiLowerCase' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\internal\\Normalizer.java",
+      "rule": "UnnecessaryImport",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 3,
+      "endline": 3,
+      "description": "Unused import 'org.jsoup.nodes.Attribute'"
+    },
+    {
+      "file": "org\\jsoup\\internal\\Normalizer.java",
+      "rule": "UnnecessaryImport",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 4,
+      "endline": 4,
+      "description": "Unused import 'org.jsoup.nodes.Document'"
+    },
+    {
+      "file": "org\\jsoup\\internal\\Normalizer.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 38,
+      "endline": 38,
+      "description": "Useless parentheses around `'a' - 'A'`."
+    },
+    {
+      "file": "org\\jsoup\\internal\\SimpleStreamReader.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 80,
+      "endline": 80,
+      "description": "Useless parentheses around `byteBuf.limit() - pos`."
+    },
+    {
+      "file": "org\\jsoup\\internal\\StringUtil.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 157,
+      "endline": 157,
+      "description": "Unnecessary qualifier 'StringUtil': 'isWhitespace' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\internal\\StringUtil.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 231,
+      "endline": 231,
+      "description": "Unnecessary qualifier 'StringUtil': 'borrowBuilder' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\internal\\StringUtil.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 233,
+      "endline": 233,
+      "description": "Unnecessary qualifier 'StringUtil': 'releaseBuilder' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Attribute.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 293,
+      "endline": 294,
+      "description": "Useless parentheses around `out.syntax() == Syntax.html && (val == null || ...`."
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Attribute.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 294,
+      "endline": 294,
+      "description": "Unnecessary qualifier 'Attribute': 'isBooleanAttribute' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Attributes.java",
+      "rule": "UselessQualifiedThis",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 525,
+      "endline": 525,
+      "description": "Useless qualified this usage in the same class."
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Comment.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 65,
+      "endline": 65,
+      "description": "Useless parentheses around `data.length() > 1 && (data.startsWith(\"!\") || d...`."
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Element.java",
+      "rule": "TooManyStaticImports",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 1,
+      "endline": 2205,
+      "description": "Too many static imports may lead to messy code"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Element.java",
+      "rule": "UnnecessaryImport",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 40,
+      "endline": 40,
+      "description": "Unused static import 'org.jsoup.internal.Normalizer.asciiLowerCase'"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Element.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 79,
+      "endline": 79,
+      "description": "Unnecessary qualifier 'Parser': 'NamespaceHtml' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Element.java",
+      "rule": "CollapsibleIfStatements",
+      "ruleset": "Design",
+      "priority": "3",
+      "beginline": 372,
+      "endline": 372,
+      "description": "This if statement could be combined with its parent"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Entities.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 365,
+      "endline": 366,
+      "description": "Useless parentheses around `codePoint == 0x9 || codePoint == 0xA || codePoi...`."
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Node.java",
+      "rule": "UnnecessaryImport",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 11,
+      "endline": 11,
+      "description": "Unused import 'java.io.IOException'"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Node.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 696,
+      "endline": 696,
+      "description": "Useless parentheses around `node.siblingIndex == index`."
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Node.java",
+      "rule": "UselessOverridingMethod",
+      "ruleset": "Design",
+      "priority": "3",
+      "beginline": 1003,
+      "endline": 1003,
+      "description": "Overriding method merely calls super"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\NodeUtils.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 27,
+      "endline": 27,
+      "description": "Useless parentheses around `new Document(\"\")`."
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Printer.java",
+      "rule": "CollapsibleIfStatements",
+      "ruleset": "Design",
+      "priority": "3",
+      "beginline": 140,
+      "endline": 141,
+      "description": "This if statement could be combined with its parent"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Range.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 273,
+      "endline": 273,
+      "description": "Unnecessary qualifier 'Range': 'Untracked' is already in scope because it is declared in an enclosing type"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Range.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 278,
+      "endline": 278,
+      "description": "Unnecessary qualifier 'Range': 'Untracked' is already in scope because it is declared in an enclosing type"
+    },
+    {
+      "file": "org\\jsoup\\nodes\\Range.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 503,
+      "endline": 503,
+      "description": "Unnecessary qualifier 'Range': 'Untracked' is already in scope because it is declared in an enclosing type"
+    },
+    {
+      "file": "org\\jsoup\\parser\\CharacterReader.java",
+      "rule": "EmptyControlStatement",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 332,
+      "endline": 332,
+      "description": "Empty while statement"
+    },
+    {
+      "file": "org\\jsoup\\parser\\CharacterReader.java",
+      "rule": "EmptyControlStatement",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 336,
+      "endline": 336,
+      "description": "Empty for statement"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilder.java",
+      "rule": "TooManyStaticImports",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 1,
+      "endline": 1328,
+      "description": "Too many static imports may lead to messy code"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilder.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 280,
+      "endline": 280,
+      "description": "Unnecessary qualifier 'Parser': 'NamespaceMathml' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilder.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 305,
+      "endline": 306,
+      "description": "Useless parentheses around `Parser.NamespaceMathml.equals(el.tag().namespac...`."
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilder.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 305,
+      "endline": 305,
+      "description": "Unnecessary qualifier 'Parser': 'NamespaceMathml' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilder.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 306,
+      "endline": 306,
+      "description": "Unnecessary qualifier 'StringUtil': 'inSorted' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilder.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 333,
+      "endline": 333,
+      "description": "Unnecessary qualifier 'Parser': 'NamespaceMathml' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilder.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 340,
+      "endline": 340,
+      "description": "Unnecessary qualifier 'Parser': 'NamespaceSvg' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilder.java",
+      "rule": "EmptyControlStatement",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 442,
+      "endline": 451,
+      "description": "Empty if statement"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "TooManyStaticImports",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 1,
+      "endline": 1810,
+      "description": "Too many static imports may lead to messy code"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryImport",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 10,
+      "endline": 10,
+      "description": "Unused import 'org.jsoup.nodes.Node'"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 67,
+      "endline": 67,
+      "description": "Useless parentheses around `inSorted(t.asEndTag().normalName()...)`."
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 99,
+      "endline": 99,
+      "description": "Useless parentheses around `inSorted(t.asEndTag().normalName()...)`."
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 166,
+      "endline": 166,
+      "description": "Unnecessary qualifier 'Constants': 'InHeadEnd' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 326,
+      "endline": 326,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyStartLiBreakers' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 509,
+      "endline": 509,
+      "description": "Unnecessary qualifier 'Constants': 'Headings' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 534,
+      "endline": 534,
+      "description": "Unnecessary qualifier 'Constants': 'DdDt' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 538,
+      "endline": 538,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyStartLiBreakers' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 620,
+      "endline": 620,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyStartToHead' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 626,
+      "endline": 626,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyStartPClosers' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 629,
+      "endline": 629,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyStartApplets' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 634,
+      "endline": 634,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyStartMedia' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 636,
+      "endline": 636,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyStartDrop' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 753,
+      "endline": 753,
+      "description": "Unnecessary qualifier 'Constants': 'Headings' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 762,
+      "endline": 762,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyEndAdoptionFormatters' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 764,
+      "endline": 764,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyEndClosers' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 775,
+      "endline": 775,
+      "description": "Unnecessary qualifier 'Constants': 'InBodyStartApplets' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 1112,
+      "endline": 1114,
+      "description": "Useless parentheses around `t.isStartTag() && inSorted(t.asStartTag().norma...`."
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 1347,
+      "endline": 1347,
+      "description": "Unnecessary qualifier 'Constants': 'InCellNames' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 1359,
+      "endline": 1359,
+      "description": "Unnecessary qualifier 'Constants': 'InCellBody' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 1362,
+      "endline": 1362,
+      "description": "Unnecessary qualifier 'Constants': 'InCellTable' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 1373,
+      "endline": 1373,
+      "description": "Unnecessary qualifier 'Constants': 'InCellCol' is already in scope because it is imported in this file"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "EmptyControlStatement",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 1493,
+      "endline": 1499,
+      "description": "Empty if statement"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "EmptyControlStatement",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 1566,
+      "endline": 1571,
+      "description": "Empty if statement"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "EmptyControlStatement",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 1585,
+      "endline": 1591,
+      "description": "Empty if statement"
+    },
+    {
+      "file": "org\\jsoup\\parser\\HtmlTreeBuilderState.java",
+      "rule": "EmptyControlStatement",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 1601,
+      "endline": 1608,
+      "description": "Empty if statement"
+    },
+    {
+      "file": "org\\jsoup\\parser\\Parser.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 359,
+      "endline": 359,
+      "description": "Unnecessary qualifier 'Parser': 'htmlParser' is already in scope"
+    },
+    {
+      "file": "org\\jsoup\\parser\\Tag.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 197,
+      "endline": 197,
+      "description": "Unnecessary qualifier 'Tag': 'Known' is already in scope because it is declared in an enclosing type"
+    },
+    {
+      "file": "org\\jsoup\\parser\\Tag.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 231,
+      "endline": 231,
+      "description": "Unnecessary qualifier 'Tag': 'Known' is already in scope because it is declared in an enclosing type"
+    },
+    {
+      "file": "org\\jsoup\\parser\\Tag.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 231,
+      "endline": 231,
+      "description": "Unnecessary qualifier 'Tag': 'Known' is already in scope because it is declared in an enclosing type"
+    },
+    {
+      "file": "org\\jsoup\\parser\\Tag.java",
+      "rule": "UnnecessaryFullyQualifiedName",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 367,
+      "endline": 367,
+      "description": "Unnecessary qualifier 'Tag': 'SeenSelfClose' is already in scope because it is declared in an enclosing type"
+    },
+    {
+      "file": "org\\jsoup\\parser\\Token.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 314,
+      "endline": 314,
+      "description": "Useless parentheses around `name.isEmpty()`."
+    },
+    {
+      "file": "org\\jsoup\\parser\\TokenQueue.java",
+      "rule": "UnusedPrivateField",
+      "ruleset": "Best Practices",
+      "priority": "3",
+      "beginline": 533,
+      "endline": 533,
+      "description": "Avoid unused private fields such as 'CssIdentifierChars'."
+    },
+    {
+      "file": "org\\jsoup\\parser\\Tokeniser.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 252,
+      "endline": 252,
+      "description": "Useless parentheses around `Entities.isBaseNamedEntity(nameRef) || (Entitie...`."
+    },
+    {
+      "file": "org\\jsoup\\parser\\Tokeniser.java",
+      "rule": "UnusedNullCheckInEquals",
+      "ruleset": "Error Prone",
+      "priority": "3",
+      "beginline": 379,
+      "endline": 379,
+      "description": "Invoke equals() on the object you've already ensured is not null"
+    },
+    {
+      "file": "org\\jsoup\\parser\\TreeBuilder.java",
+      "rule": "EmptyControlStatement",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 134,
+      "endline": 134,
+      "description": "Empty do..while statement"
+    },
+    {
+      "file": "org\\jsoup\\parser\\TreeBuilder.java",
+      "rule": "CollapsibleIfStatements",
+      "ruleset": "Design",
+      "priority": "3",
+      "beginline": 388,
+      "endline": 390,
+      "description": "This if statement could be combined with its parent"
+    },
+    {
+      "file": "org\\jsoup\\safety\\Cleaner.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 125,
+      "endline": 125,
+      "description": "Useless parentheses around `safelist.preserveRelativeLinks()`."
+    },
+    {
+      "file": "org\\jsoup\\select\\Elements.java",
+      "rule": "UselessOverridingMethod",
+      "ruleset": "Design",
+      "priority": "3",
+      "beginline": 774,
+      "endline": 774,
+      "description": "Overriding method merely calls super"
+    },
+    {
+      "file": "org\\jsoup\\select\\Elements.java",
+      "rule": "UselessOverridingMethod",
+      "ruleset": "Design",
+      "priority": "3",
+      "beginline": 787,
+      "endline": 787,
+      "description": "Overriding method merely calls super"
+    },
+    {
+      "file": "org\\jsoup\\select\\Elements.java",
+      "rule": "UselessOverridingMethod",
+      "ruleset": "Design",
+      "priority": "3",
+      "beginline": 801,
+      "endline": 801,
+      "description": "Overriding method merely calls super"
+    },
+    {
+      "file": "org\\jsoup\\select\\Evaluator.java",
+      "rule": "TooManyStaticImports",
+      "ruleset": "Code Style",
+      "priority": "3",
+      "beginline": 1,
+      "endline": 1240,
+      "description": "Too many static imports may lead to messy code"
+    },
+    {
+      "file": "org\\jsoup\\select\\QueryParser.java",
+      "rule": "UselessParentheses",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 627,
+      "endline": 627,
+      "description": "Useless parentheses around `last ? new IsNthLastChild(step, offset) : new I...`."
+    },
+    {
+      "file": "org\\jsoup\\select\\Selector.java",
+      "rule": "UnnecessaryImport",
+      "ruleset": "Code Style",
+      "priority": "4",
+      "beginline": 6,
+      "endline": 6,
+      "description": "Unused import 'org.jsoup.nodes.Node'"
+    }
+  ]
+}

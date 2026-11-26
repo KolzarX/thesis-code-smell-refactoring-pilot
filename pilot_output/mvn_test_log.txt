@@ -1,0 +1,220 @@
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 1 modules
+[INFO] Installing Central Publishing features
+[INFO] 
+[INFO] --------------------------< org.jsoup:jsoup >---------------------------
+[INFO] Building jsoup Java HTML Parser 1.24.2-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jsoup ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jsoup ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from . to target\classes\META-INF\jsoup
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (compile-package-info) @ jsoup ---
+[INFO] Compiling 8 source files with javac [debug target 8] to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (compile-java8-base) @ jsoup ---
+[INFO] Compiling 94 source files with javac [debug release 8] to target\classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (compile-java11-overlay) @ jsoup ---
+[INFO] Compiling 3 source files with javac [debug release 11 module-path] to target\classes\META-INF\versions\11
+[INFO] 
+[INFO] --- animal-sniffer:1.28:check (check-android21-api) @ jsoup ---
+[INFO] Checking unresolved references to com.toasttab.android:gummy-bears-api-21:0.10.0
+[INFO] 
+[INFO] --- bundle:5.1.9:manifest (bundle-manifest) @ jsoup ---
+[INFO] No MANIFEST.MF file found, generating manifest.
+[INFO] Writing manifest: E:\Files\docs\?????\???????????\New folder\thesis-refactoring-pilot\jsoup_target\target\classes\META-INF\MANIFEST.MF
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-test-source (add-java11-test-sources) @ jsoup ---
+[INFO] Test Source directory: E:\Files\docs\?????\???????????\New folder\thesis-refactoring-pilot\jsoup_target\src\test\java11 added.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jsoup ---
+[INFO] Copying 98 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (compile-java11-tests) @ jsoup ---
+[INFO] Compiling 111 source files with javac [debug release 11] to target\test-classes
+[INFO] 
+[INFO] --- animal-sniffer:1.28:check (check-java8-api) @ jsoup ---
+[INFO] Checking unresolved references to org.codehaus.mojo.signature:java18:1.0
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ jsoup ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jsoup.helper.CookieUtilTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in org.jsoup.helper.CookieUtilTest
+[INFO] Running org.jsoup.helper.DataUtilTest
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.227 s -- in org.jsoup.helper.DataUtilTest
+[INFO] Running org.jsoup.helper.HttpClientExecutorTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.683 s -- in org.jsoup.helper.HttpClientExecutorTest
+[INFO] Running org.jsoup.helper.HttpConnectionTest
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in org.jsoup.helper.HttpConnectionTest
+[INFO] Running org.jsoup.helper.RegexTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in org.jsoup.helper.RegexTest
+[INFO] Running org.jsoup.helper.ValidateTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.jsoup.helper.ValidateTest
+[INFO] Running org.jsoup.helper.W3CDomTest
+[INFO] Tests run: 41, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 s -- in org.jsoup.helper.W3CDomTest
+[INFO] Running org.jsoup.integration.ConnectTest
+[INFO] Tests run: 99, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.063 s -- in org.jsoup.integration.ConnectTest
+[INFO] Running org.jsoup.integration.FuzzFixesTest
+[INFO] Tests run: 159, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.687 s -- in org.jsoup.integration.FuzzFixesTest
+[INFO] Running org.jsoup.integration.HttpClientConnectTest
+[INFO] Tests run: 99, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.511 s -- in org.jsoup.integration.HttpClientConnectTest
+[INFO] Running org.jsoup.integration.HttpClientSessionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in org.jsoup.integration.HttpClientSessionTest
+[INFO] Running org.jsoup.integration.netty.TestResponseTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in org.jsoup.integration.netty.TestResponseTest
+[INFO] Running org.jsoup.integration.ParseTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in org.jsoup.integration.ParseTest
+[INFO] Running org.jsoup.integration.ProxyTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.145 s -- in org.jsoup.integration.ProxyTest
+[INFO] Running org.jsoup.integration.SafelistExtensionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jsoup.integration.SafelistExtensionTest
+[INFO] Running org.jsoup.integration.SessionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.jsoup.integration.SessionTest
+[INFO] Running org.jsoup.internal.ControllableInputStreamTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in org.jsoup.internal.ControllableInputStreamTest
+[INFO] Running org.jsoup.internal.NamespaceBindingsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jsoup.internal.NamespaceBindingsTest
+[INFO] Running org.jsoup.internal.NormalizerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jsoup.internal.NormalizerTest
+[INFO] Running org.jsoup.internal.QuietAppendableTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.jsoup.internal.QuietAppendableTest
+[INFO] Running org.jsoup.internal.ReaderTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jsoup.internal.ReaderTest
+[INFO] Running org.jsoup.internal.SoftPoolTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jsoup.internal.SoftPoolTest
+[INFO] Running org.jsoup.internal.StringUtilTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jsoup.internal.StringUtilTest
+[INFO] Running org.jsoup.JsoupTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jsoup.JsoupTest
+[INFO] Running org.jsoup.nodes.AttributesTest
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.jsoup.nodes.AttributesTest
+[INFO] Running org.jsoup.nodes.AttributeTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jsoup.nodes.AttributeTest
+[INFO] Running org.jsoup.nodes.CommentTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jsoup.nodes.CommentTest
+[INFO] Running org.jsoup.nodes.DataNodeTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jsoup.nodes.DataNodeTest
+[INFO] Running org.jsoup.nodes.DocumentTest
+[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.350 s -- in org.jsoup.nodes.DocumentTest
+[INFO] Running org.jsoup.nodes.DocumentTypeTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jsoup.nodes.DocumentTypeTest
+[INFO] Running org.jsoup.nodes.ElementTest
+[INFO] Tests run: 286, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.602 s -- in org.jsoup.nodes.ElementTest
+[INFO] Running org.jsoup.nodes.EntitiesTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jsoup.nodes.EntitiesTest
+[INFO] Running org.jsoup.nodes.FormElementTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in org.jsoup.nodes.FormElementTest
+[INFO] Running org.jsoup.nodes.LeafNodeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jsoup.nodes.LeafNodeTest
+[INFO] Running org.jsoup.nodes.NodeIteratorTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jsoup.nodes.NodeIteratorTest
+[INFO] Running org.jsoup.nodes.NodeStreamTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jsoup.nodes.NodeStreamTest
+[INFO] Running org.jsoup.nodes.NodeTest
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in org.jsoup.nodes.NodeTest
+[INFO] Running org.jsoup.nodes.PrinterTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.jsoup.nodes.PrinterTest
+[INFO] Running org.jsoup.nodes.ProcessingInstructionTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jsoup.nodes.ProcessingInstructionTest
+[INFO] Running org.jsoup.nodes.TextNodeTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jsoup.nodes.TextNodeTest
+[INFO] Running org.jsoup.parser.AttributeParseTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jsoup.parser.AttributeParseTest
+[INFO] Running org.jsoup.parser.CharacterReaderTest
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in org.jsoup.parser.CharacterReaderTest
+[INFO] Running org.jsoup.parser.CharacterTokenTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jsoup.parser.CharacterTokenTest
+[INFO] Running org.jsoup.parser.HtmlParserTest
+[INFO] Running org.jsoup.parser.HtmlParserTest$DeepHtmlTrees
+[INFO] Tests run: 353, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.jsoup.parser.HtmlParserTest$DeepHtmlTrees
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.394 s -- in org.jsoup.parser.HtmlParserTest
+[INFO] Running org.jsoup.parser.HtmlTextHandlingTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in org.jsoup.parser.HtmlTextHandlingTest
+[INFO] Running org.jsoup.parser.HtmlTreeBuilderStateTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jsoup.parser.HtmlTreeBuilderStateTest
+[INFO] Running org.jsoup.parser.HtmlTreeBuilderTest
+[INFO] Running org.jsoup.parser.HtmlTreeBuilderTest$FormattingHistory
+[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in org.jsoup.parser.HtmlTreeBuilderTest$FormattingHistory
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in org.jsoup.parser.HtmlTreeBuilderTest
+[INFO] Running org.jsoup.parser.NameNormalizationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jsoup.parser.NameNormalizationTest
+[INFO] Running org.jsoup.parser.ParserSettingsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jsoup.parser.ParserSettingsTest
+[INFO] Running org.jsoup.parser.ParserTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jsoup.parser.ParserTest
+[INFO] Running org.jsoup.parser.PositionTest
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in org.jsoup.parser.PositionTest
+[INFO] Running org.jsoup.parser.StreamParserTest
+[INFO] Tests run: 59, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in org.jsoup.parser.StreamParserTest
+[INFO] Running org.jsoup.parser.TagSetTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jsoup.parser.TagSetTest
+[INFO] Running org.jsoup.parser.TagTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jsoup.parser.TagTest
+[INFO] Running org.jsoup.parser.TokeniserStateTest
+[INFO] Tests run: 52, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.jsoup.parser.TokeniserStateTest
+[INFO] Running org.jsoup.parser.TokeniserTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jsoup.parser.TokeniserTest
+[INFO] Running org.jsoup.parser.TokenQueueTest
+[INFO] Tests run: 149, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in org.jsoup.parser.TokenQueueTest
+[INFO] Running org.jsoup.parser.XmlTreeBuilderTest
+[INFO] Tests run: 62, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.jsoup.parser.XmlTreeBuilderTest
+[INFO] Running org.jsoup.safety.CleanerTest
+[INFO] Tests run: 63, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in org.jsoup.safety.CleanerTest
+[INFO] Running org.jsoup.safety.SafelistTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jsoup.safety.SafelistTest
+[INFO] Running org.jsoup.select.CompiledQueryTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in org.jsoup.select.CompiledQueryTest
+[INFO] Running org.jsoup.select.CssTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in org.jsoup.select.CssTest
+[INFO] Running org.jsoup.select.ElementsTest
+[INFO] Tests run: 57, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in org.jsoup.select.ElementsTest
+[INFO] Running org.jsoup.select.EvaluatorTest
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.jsoup.select.EvaluatorTest
+[INFO] Running org.jsoup.select.HasEvaluatorTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.jsoup.select.HasEvaluatorTest
+[INFO] Running org.jsoup.select.NodesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jsoup.select.NodesTest
+[INFO] Running org.jsoup.select.QueryCompatTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.jsoup.select.QueryCompatTest
+[INFO] Running org.jsoup.select.QueryParserTest
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in org.jsoup.select.QueryParserTest
+[INFO] Running org.jsoup.select.SelectorTest
+[INFO] Tests run: 220, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in org.jsoup.select.SelectorTest
+[INFO] Running org.jsoup.select.StructuralEvaluatorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jsoup.select.StructuralEvaluatorTest
+[INFO] Running org.jsoup.select.TraversorTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in org.jsoup.select.TraversorTest
+[INFO] Running org.jsoup.select.WebDomQueryTest
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in org.jsoup.select.WebDomQueryTest
+[INFO] Running org.jsoup.select.XpathTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in org.jsoup.select.XpathTest
+[INFO] Running org.jsoup.SerializationExceptionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in org.jsoup.SerializationExceptionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2648, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.290 s
+[INFO] Finished at: 2026-11-26T20:08:14+02:00
+[INFO] ------------------------------------------------------------------------
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/harpg/AppData/Local/UniGetUI/Chocolatey/lib/maven/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
