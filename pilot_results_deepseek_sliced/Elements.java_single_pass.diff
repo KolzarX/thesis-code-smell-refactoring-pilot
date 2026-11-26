@@ -1,0 +1,79 @@
+diff --git a/src/main/java/org/jsoup/select/Elements.java b/src/main/java/org/jsoup/select/Elements.java
+index 4a93db43..7195d60b 100644
+--- a/src/main/java/org/jsoup/select/Elements.java
++++ b/src/main/java/org/jsoup/select/Elements.java
+@@ -731,74 +731,3 @@ public class Elements extends Nodes<Element> {
+         return childNodesOfType(Comment.class);
+     }
+ 
+-    /**
+-     * Get {@link TextNode} nodes that are direct child nodes of the selected elements.
+-     * @return TextNode nodes, or an empty list if none.
+-     */
+-    public List<TextNode> textNodes() {
+-        return childNodesOfType(TextNode.class);
+-    }
+-
+-    /**
+-     * Get {@link DataNode} nodes that are direct child nodes of the selected elements. DataNode nodes contain the
+-     * content of tags such as {@code script}, {@code style} etc and are distinct from {@link TextNode}s.
+-     * @return Comment nodes, or an empty list if none.
+-     */
+-    public List<DataNode> dataNodes() {
+-        return childNodesOfType(DataNode.class);
+-    }
+-
+-    private <T extends Node> List<T> childNodesOfType(Class<T> tClass) {
+-        ArrayList<T> nodes = new ArrayList<>();
+-        for (Element el: this) {
+-            for (int i = 0; i < el.childNodeSize(); i++) {
+-                Node node = el.childNode(i);
+-                if (tClass.isInstance(node))
+-                    nodes.add(tClass.cast(node));
+-            }
+-        }
+-        return nodes;
+-    }
+-
+-    // list methods that update the DOM:
+-
+-    /**
+-     Replace the Element at the specified index in this list, and in the DOM.
+-
+-     @param index index of the element to replace
+-     @param element element to be stored at the specified position
+-     @return the old Element at this index
+-     @since 1.17.1
+-     */
+-    @Override
+-    public Element set(int index, Element element) {
+-        return super.set(index, element);
+-    }
+-
+-    /**
+-     Remove the Element at the specified index in this ist, and from the DOM.
+-
+-     @param index the index of the element to be removed
+-     @return the old element at this index
+-     @see #deselect(int)
+-     @since 1.17.1
+-     */
+-    @Override
+-    public Element remove(int index) {
+-        return super.remove(index);
+-    }
+-
+-
+-    /**
+-     Remove the Element at the specified index in this list, but not from the DOM.
+-
+-     @param index the index of the element to be removed
+-     @return the old element at this index
+-     @see #remove(int)
+-     @since 1.19.2
+-     */
+-    @Override
+-    public Element deselect(int index) {
+-        return super.deselect(index);
+-    }
+-}

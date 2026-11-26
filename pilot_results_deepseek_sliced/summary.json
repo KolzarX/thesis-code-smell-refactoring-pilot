@@ -1,0 +1,66 @@
+[
+  {
+    "file": "Range.java",
+    "mode": "single_pass",
+    "initial_smells": 3,
+    "final_smells": 3,
+    "tests_passed": false,
+    "steps_used": 1
+  },
+  {
+    "file": "Range.java",
+    "mode": "agent",
+    "initial_smells": 3,
+    "final_smells": 3,
+    "tests_passed": false,
+    "steps_used": 4
+  },
+  {
+    "file": "Elements.java",
+    "mode": "single_pass",
+    "initial_smells": 3,
+    "final_smells": 3,
+    "tests_passed": false,
+    "steps_used": 1
+  },
+  {
+    "file": "Elements.java",
+    "mode": "agent",
+    "initial_smells": 3,
+    "final_smells": 3,
+    "tests_passed": false,
+    "steps_used": 4
+  },
+  {
+    "file": "W3CDom.java",
+    "mode": "single_pass",
+    "initial_smells": 7,
+    "final_smells": 7,
+    "tests_passed": false,
+    "steps_used": 1
+  },
+  {
+    "file": "W3CDom.java",
+    "mode": "agent",
+    "initial_smells": 7,
+    "final_smells": 7,
+    "tests_passed": false,
+    "steps_used": 4
+  },
+  {
+    "file": "HttpConnection.java",
+    "mode": "single_pass",
+    "initial_smells": 4,
+    "final_smells": 4,
+    "tests_passed": false,
+    "steps_used": 1
+  },
+  {
+    "file": "HttpConnection.java",
+    "mode": "agent",
+    "initial_smells": 4,
+    "final_smells": 4,
+    "tests_passed": false,
+    "steps_used": 4
+  }
+]

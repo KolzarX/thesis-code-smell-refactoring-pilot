@@ -1,17 +1,21 @@
 import os
 import re
 import json
+import time
 import subprocess
 import xml.etree.ElementTree as ET
-import requests
+from openai import OpenAI
 
-# ================= ΡΥΘΜΙΣΕΙΣ =================
-MODEL_NAME = "qwen2.5-coder:7b"
-OLLAMA_URL = "http://localhost:11434/api/chat"
+# ================= CONFIGURATION =================
+# Supported OpenAI models: "gpt-4o", "gpt-4o-mini", "o3-mini"
+MODEL_NAME = "gpt-4o-mini"
 PMD_XML_PATH = os.path.join("target", "pmd.xml")
 MAX_ITERATIONS = 4
 
-# Οι 4 target κλάσεις από το jsoup και τα αντίστοιχα JUnit test classes τους
+# Initialize the OpenAI client (automatically reads OPENAI_API_KEY from environment variables)
+client = OpenAI()
+
+# Target Java classes from jsoup and their corresponding JUnit test classes
 TARGETS = [
     {
         "file": os.path.join("src", "main", "java", "org", "jsoup", "nodes", "Range.java"),
@@ -33,7 +37,7 @@ TARGETS = [
 
 
 def parse_pmd_smells(target_file_path):
-    """Διαβάζει το target/pmd.xml και επιστρέφει λίστα με τα smells του συγκεκριμένου αρχείου."""
+    """Parses target/pmd.xml and returns a list of code smells for the specified file."""
     if not os.path.exists(PMD_XML_PATH):
         return []
     tree = ET.parse(PMD_XML_PATH)
@@ -43,7 +47,6 @@ def parse_pmd_smells(target_file_path):
     norm_target = os.path.abspath(target_file_path).lower()
     smells = []
 
-    # Υποστήριξη με ή χωρίς XML namespace
     files = root.findall("pmd:file", ns) or root.findall("file")
     for f in files:
         fname = os.path.abspath(f.attrib.get("name", "")).lower()
@@ -60,39 +63,46 @@ def parse_pmd_smells(target_file_path):
 
 
 def run_mvn_test(test_class):
-    """Εκτελεί mvn test-compile και το αντίστοιχο JUnit test."""
+    """Runs Maven test compilation and executes the specified JUnit test class."""
     cmd = f"mvn test-compile test -Dtest={test_class} -Dsurefire.failIfNoSpecifiedTests=false"
     res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
     success = (res.returncode == 0)
-    # Κρατάμε μόνο τις γραμμές [ERROR] για να μην γεμίσει το context του LLM
     errors = "\n".join([line for line in (res.stdout + "\n" + res.stderr).splitlines() if "[ERROR]" in line])
-    return success, errors[-2500:] if errors else "Unknown Maven error"
+    return success, errors[-3000:] if errors else "Unknown Maven build/test error"
 
 
 def run_pmd():
-    """Εκτελεί το PMD plugin για ενημέρωση του target/pmd.xml."""
-    cmd = "mvn org.apache.maven.plugins:maven-pmd-plugin:3.25.0:pmd"
+    """Executes the Maven PMD plugin (v3.28.0 for Java 25 compatibility) to update target/pmd.xml."""
+    cmd = "mvn org.apache.maven.plugins:maven-pmd-plugin:3.28.0:pmd"
     subprocess.run(cmd, shell=True, capture_output=True, text=True)
 
 
-def call_ollama(messages):
-    """Καλεί το τοπικό μοντέλο μέσω Ollama API."""
-    payload = {
-        "model": MODEL_NAME,
-        "messages": messages,
-        "stream": False,
-        "options": {
-            "temperature": 0.1,  # Χαμηλή θερμοκρασία για σταθερό κώδικα χωρίς hallucinations
-            "num_ctx": 16384     # Μεγάλο context window (χωράει άνετα στην 3060 Ti 8GB)
-        }
-    }
-    resp = requests.post(OLLAMA_URL, json=payload, timeout=300)
-    resp.raise_for_status()
-    return resp.json()["message"]["content"]
+def call_openai(system_prompt, conversation_history):
+    """Calls the OpenAI Chat Completions API with retry logic."""
+    messages = [{"role": "system", "content": system_prompt}] + conversation_history
+
+    for attempt in range(5):
+        try:
+            response = client.chat.completions.create(
+                model=MODEL_NAME,
+                messages=messages,
+                temperature=0.1
+            )
+            time.sleep(2)
+            return response.choices[0].message.content
+        except Exception as e:
+            err_str = str(e)
+            if any(code in err_str for code in ["429", "503", "500", "rate_limit"]):
+                wait_time = 10 * (attempt + 1)
+                print(f"    [!] API busy/rate-limited ({MODEL_NAME}). Retrying in {wait_time}s...")
+                time.sleep(wait_time)
+            else:
+                raise e
+    raise RuntimeError("OpenAI API remained unavailable after 5 retries.")
 
 
 def extract_java_code(llm_response):
-    """Εξάγει καθαρό Java κώδικα από markdown code block."""
+    """Extracts clean Java source code from a Markdown code block."""
     match = re.search(r"```(?:java)?\s*\n(.*?)```", llm_response, re.DOTALL)
     if match:
         return match.group(1).strip() + "\n"
@@ -100,11 +110,12 @@ def extract_java_code(llm_response):
 
 
 def restore_file(file_path):
-    """Επαναφέρει το αρχείο στην αρχική του κατάσταση μέσω git."""
+    """Restores the target file to its original clean state via git."""
     subprocess.run(f'git checkout -- "{file_path}"', shell=True, capture_output=True)
 
 
 def run_experiment(target, mode="agent"):
+    """Runs either a single-pass baseline or a closed-loop agentic refactoring experiment."""
     file_path = target["file"]
     test_class = target["test"]
     max_steps = 1 if mode == "single_pass" else MAX_ITERATIONS
@@ -112,7 +123,7 @@ def run_experiment(target, mode="agent"):
     restore_file(file_path)
     run_pmd()
     initial_smells = parse_pmd_smells(file_path)
-    print(f"\n[{mode.upper()}] {os.path.basename(file_path)} | Αρχικά Smells: {len(initial_smells)}")
+    print(f"\n[{mode.upper()}] {os.path.basename(file_path)} | Initial Smells: {len(initial_smells)}")
 
     if not initial_smells:
         return {"file": os.path.basename(file_path), "mode": mode, "status": "NO_SMELLS"}
@@ -137,8 +148,8 @@ def run_experiment(target, mode="agent"):
         f"Original Java file ({os.path.basename(file_path)}):\n```java\n{original_code}\n```"
     )
 
-    messages = [
-        {"role": "system", "content": system_prompt},
+    # Standard OpenAI dictionary format for conversation history
+    conversation_history = [
         {"role": "user", "content": user_prompt}
     ]
 
@@ -146,61 +157,58 @@ def run_experiment(target, mode="agent"):
     tests_passed = False
 
     for step in range(1, max_steps + 1):
-        print(f"  -> Επανάληψη {step}/{max_steps}: Κλήση LLM ({MODEL_NAME})...")
-        reply = call_ollama(messages)
+        print(f"  -> Iteration {step}/{max_steps}: Querying LLM ({MODEL_NAME})...")
+        reply = call_openai(system_prompt, conversation_history)
         refactored_code = extract_java_code(reply)
-        messages.append({"role": "assistant", "content": reply})
+
+        conversation_history.append({"role": "assistant", "content": reply})
 
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(refactored_code)
 
-        # Gate 1: Compilation & Unit Tests
-        print(f"  -> Έλεγχος Compilation & JUnit ({test_class})...")
+        # Gate 1: Compilation & JUnit Test Verification
+        print(f"  -> Running Compilation & JUnit Tests ({test_class})...")
         tests_passed, error_log = run_mvn_test(test_class)
 
         if not tests_passed:
-            print("  [X] Αποτυχία Compilation/Tests!")
+            print("  [X] Compilation/Tests failed!")
             if step < max_steps:
-                messages.append({
-                    "role": "user",
-                    "content": (
-                        f"Your refactored code failed compilation or JUnit tests with the following errors:\n"
-                        f"{error_log}\n\n"
-                        "Fix the errors while still resolving the PMD code smells and preserving all original behavior. "
-                        "Return the complete Java file in a ```java block."
-                    )
-                })
+                feedback_msg = (
+                    f"Your refactored code failed compilation or JUnit tests with the following errors:\n"
+                    f"{error_log}\n\n"
+                    "Fix the errors while still resolving the PMD code smells and preserving all original behavior. "
+                    "Return the complete Java file in a ```java block."
+                )
+                conversation_history.append({"role": "user", "content": feedback_msg})
             continue
 
         # Gate 2: PMD Static Analysis Verification
-        print("  [OK] Compilation & Tests πέρασαν! Έλεγχος PMD...")
+        print("  [OK] Compilation & Tests passed! Running PMD verification...")
         run_pmd()
         remaining_smells = parse_pmd_smells(file_path)
         final_smells_count = len(remaining_smells)
 
         if final_smells_count == 0:
-            print("  [SUCCESS] Όλα τα code smells εξαλείφθηκαν και τα tests πέρασαν!")
+            print("  [SUCCESS] All code smells eliminated and JUnit tests passed!")
             break
         else:
-            print(f"  [!] Απομένουν {final_smells_count} smells στο PMD.")
+            print(f"  [!] {final_smells_count} smells remaining in PMD report.")
             if step < max_steps:
                 rem_text = "\n".join([
                     f"- Rule: {s['rule']} (Lines {s['beginline']}-{s['endline']}): {s['description']}"
                     for s in remaining_smells
                 ])
-                messages.append({
-                    "role": "user",
-                    "content": (
-                        f"The code compiles and passes tests, but PMD still reports {final_smells_count} smells:\n"
-                        f"{rem_text}\n\n"
-                        "Please refine the code to eliminate these remaining smells without breaking tests. "
-                        "Return the complete Java file in a ```java block."
-                    )
-                })
+                feedback_msg = (
+                    f"The code compiles and passes tests, but PMD still reports {final_smells_count} smells:\n"
+                    f"{rem_text}\n\n"
+                    "Please refine the code to eliminate these remaining smells without breaking tests. "
+                    "Return the complete Java file in a ```java block."
+                )
+                conversation_history.append({"role": "user", "content": feedback_msg})
 
-    # Αποθήκευση του git diff για παρουσίαση στη διπλωματική
-    os.makedirs("pilot_results", exist_ok=True)
-    diff_file = os.path.join("pilot_results", f"{os.path.basename(file_path)}_{mode}.diff")
+    # Save git diff artifact for qualitative analysis
+    os.makedirs("pilot_results_openai", exist_ok=True)
+    diff_file = os.path.join("pilot_results_openai", f"{os.path.basename(file_path)}_{mode}.diff")
     subprocess.run(f'git diff "{file_path}" > "{diff_file}"', shell=True)
 
     restore_file(file_path)
@@ -218,20 +226,20 @@ def run_experiment(target, mode="agent"):
 if __name__ == "__main__":
     results = []
     for target in TARGETS:
-        # 1. Τρέχουμε Single-Pass (χωρίς feedback)
+        # 1. Single-Pass Baseline
         res_single = run_experiment(target, mode="single_pass")
         results.append(res_single)
 
-        # 2. Τρέχουμε Closed-Loop AI Agent (PMD + Maven Tests feedback)
+        # 2. Closed-Loop AI Agent
         res_agent = run_experiment(target, mode="agent")
         results.append(res_agent)
 
-    # Επαναφορά αρχικού PMD report
+    # Restore baseline PMD report
     run_pmd()
 
-    with open("pilot_results/summary.json", "w", encoding="utf-8") as f:
+    with open("pilot_results_openai/summary.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
 
-    print("\n================ ΣΥΓΚΡΙΤΙΚΑ ΑΠΟΤΕΛΕΣΜΑΤΑ ================")
+    print("\n================ COMPARATIVE RESULTS (OPENAI) ================")
     for r in results:
         print(r)

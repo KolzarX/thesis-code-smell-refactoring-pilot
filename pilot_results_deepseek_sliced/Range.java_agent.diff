@@ -1,0 +1,312 @@
+diff --git a/src/main/java/org/jsoup/nodes/Range.java b/src/main/java/org/jsoup/nodes/Range.java
+index 52ce8ba2..843a3d67 100644
+--- a/src/main/java/org/jsoup/nodes/Range.java
++++ b/src/main/java/org/jsoup/nodes/Range.java
+@@ -232,307 +232,3 @@ public class Range {
+             return columnNumber == position.columnNumber;
+         }
+ 
+-        @Override
+-        public int hashCode() {
+-            return Objects.hash(pos, lineNumber, columnNumber);
+-        }
+-    }
+-
+-    public static class AttributeRange {
+-        static final AttributeRange UntrackedAttr = new AttributeRange();
+-
+-        private final LineMap lineMap;
+-        private final int nameStartPos, nameEndPos, valueStartPos, valueEndPos;
+-
+-        /**
+-         Creates the untracked attribute source range sentinel.
+-         */
+-        private AttributeRange() {
+-            lineMap         = UnsetLineMap;
+-            nameStartPos    = -1;
+-            nameEndPos      = -1;
+-            valueStartPos   = -1;
+-            valueEndPos     = -1;
+-        }
+-
+-        /**
+-         Creates a new AttributeRange from source offsets.
+-         */
+-        private AttributeRange(LineMap lineMap, int nameStartPos, int nameEndPos, int valueStartPos, int valueEndPos) {
+-            this.lineMap = lineMap;
+-            if (nameStartPos < 0 || nameEndPos < 0 || valueStartPos < 0 || valueEndPos < 0)
+-                throw new IllegalArgumentException("Attribute range positions must be non-negative");
+-            this.nameStartPos = nameStartPos;
+-            this.nameEndPos = nameEndPos;
+-            this.valueStartPos = valueStartPos;
+-            this.valueEndPos = valueEndPos;
+-        }
+-
+-        /** Get the source range for the attribute's name. */
+-        public Range nameRange() {
+-            return isTracked() ? new Range(lineMap, nameStartPos, nameEndPos) : Range.Untracked;
+-        }
+-
+-        /** Get the source range for the attribute's value. */
+-        public Range valueRange() {
+-            return isTracked() ? new Range(lineMap, valueStartPos, valueEndPos) : Range.Untracked;
+-        }
+-
+-        /**
+-         Tests if this attribute range has tracked name and value offsets.
+-         * @return true if the attribute's name and value ranges were tracked; false otherwise.
+-         @since 1.23.1
+-         */
+-        public boolean isTracked() {
+-            return nameStartPos != -1;
+-        }
+-
+-        /**
+-         Get a String representation of this Attribute range, in the form
+-         {@code line,column:pos-line,column:pos=line,column:pos-line,column:pos} (name start - name end = val start - val end)
+-         */
+-        @Override
+-        public String toString() {
+-            StringBuilder sb = StringUtil.borrowBuilder()
+-                    .append(nameRange())
+-                    .append('=')
+-                    .append(valueRange());
+-            return StringUtil.releaseBuilder(sb);
+-        }
+-
+-        @Override public boolean equals(Object o) {
+-            if (this == o) return true;
+-            if (o == null || getClass() != o.getClass()) return false;
+-
+-            AttributeRange that = (AttributeRange) o;
+-
+-            if (nameStartPos    != that.nameStartPos) return false;
+-            if (nameEndPos      != that.nameEndPos) return false;
+-            if (valueStartPos   != that.valueStartPos) return false;
+-            return valueEndPos  == that.valueEndPos;
+-        }
+-
+-        @Override public int hashCode() {
+-            int result = nameStartPos;
+-            result = 31 * result + nameEndPos;
+-            result = 31 * result + valueStartPos;
+-            result = 31 * result + valueEndPos;
+-            return result;
+-        }
+-    }
+-
+-    /**
+-     Internal range span storage attached to a Node or Attributes object.
+-     <p>Unset records use {@code -1}; once written, a node, end-tag, or attribute range record is complete.</p>
+-     */
+-    static final class Spans {
+-        private static final int AttrRangeWidth = 4;
+-
+-        private LineMap lineMap     = UnsetLineMap;
+-        private int nodeStartPos    = -1;
+-        private int nodeEndPos      = -1;
+-        private int endTagStartPos  = -1;
+-        private int endTagEndPos    = -1;
+-        private int[] attrRanges    = UnsetAttrRanges;
+-
+-        /**
+-         Gets the node start source range.
+-         */
+-        private Range sourceRange() {
+-            return range(nodeStartPos, nodeEndPos);
+-        }
+-
+-        /**
+-         Gets the element end tag source range.
+-         */
+-        private Range endSourceRange() {
+-            return range(endTagStartPos, endTagEndPos);
+-        }
+-
+-        /**
+-         Sets the node start source range.
+-         */
+-        void sourceRange(LineMap lineMap, int startPos, int endPos) {
+-            useLineMap(lineMap);
+-            nodeStartPos = startPos;
+-            nodeEndPos = endPos;
+-        }
+-
+-        /**
+-         Sets the element end tag source range.
+-         */
+-        void endSourceRange(LineMap lineMap, int startPos, int endPos) {
+-            useLineMap(lineMap);
+-            endTagStartPos = startPos;
+-            endTagEndPos = endPos;
+-        }
+-
+-        /** Clears the end-tag range when a parser-created element is recreated from an earlier start token. */
+-        void clearEndSourceRange() {
+-            endTagStartPos = -1;
+-            endTagEndPos = -1;
+-        }
+-
+-        /**
+-         Gets the source ranges for an attribute slot.
+-         */
+-        Range.AttributeRange attributeRange(int index) {
+-            if (index < 0)
+-                return Range.AttributeRange.UntrackedAttr;
+-
+-            int[] ranges = attrRanges;
+-            int nameIndex = attrNameStartIndex(index);
+-            int valueIndex = attrValueStartIndex(index);
+-            int valueEndIndex = valueIndex + 1;
+-            if (valueEndIndex >= ranges.length)
+-                return Range.AttributeRange.UntrackedAttr;
+-
+-            int nameStart = ranges[nameIndex];
+-            int nameEnd = ranges[nameIndex + 1];
+-            int valueStart = ranges[valueIndex];
+-            int valueEnd = ranges[valueEndIndex];
+-            if (nameStart == -1)
+-                return Range.AttributeRange.UntrackedAttr;
+-
+-            return new Range.AttributeRange(lineMap, nameStart, nameEnd, valueStart, valueEnd);
+-        }
+-
+-        /**
+-         Sets the source ranges for an attribute slot.
+-         */
+-        void attributeRange(int index, Range.AttributeRange range) {
+-            attributeRange(
+-                index,
+-                range.lineMap,
+-                range.nameStartPos,
+-                range.nameEndPos,
+-                range.valueStartPos,
+-                range.valueEndPos
+-            );
+-        }
+-
+-        /**
+-         Sets source range offsets for an attribute slot.
+-         */
+-        void attributeRange(int index, LineMap lineMap, int nameStart, int nameEnd, int valueStart, int valueEnd) {
+-            if (nameStart < 0 || nameEnd < 0 || valueStart < 0 || valueEnd < 0)
+-                throw new IllegalArgumentException("Attribute range positions must be non-negative");
+-            useLineMap(lineMap);
+-            int nameIndex = attrNameStartIndex(index);
+-            int valueIndex = attrValueStartIndex(index);
+-            ensureAttributeCapacity(valueIndex + 2);
+-            attrRanges[nameIndex] = nameStart;
+-            attrRanges[nameIndex + 1] = nameEnd;
+-            attrRanges[valueIndex] = valueStart;
+-            attrRanges[valueIndex + 1] = valueEnd;
+-        }
+-
+-        /** Rebases locally parsed attribute ranges into their containing source. */
+-        void rebaseAttributeRanges(Range sourceRange, int offset) {
+-            this.lineMap = sourceRange.lineMap;
+-            for (int i = 0; i < attrRanges.length; i++) {
+-                if (attrRanges[i] >= 0)
+-                    attrRanges[i] += offset;
+-            }
+-        }
+-
+-        /** Copies attribute ranges while retaining this node's other ranges. */
+-        void copyAttributeRanges(Spans source) {
+-            if (source.attrRanges.length == 0)
+-                return;
+-            useLineMap(source.lineMap);
+-            attrRanges = source.attrRanges.clone();
+-        }
+-
+-        /**
+-         Retains the first line map and rejects mixed-source ranges.
+-         */
+-        private void useLineMap(LineMap lineMap) {
+-            if (this.lineMap == UnsetLineMap) {
+-                this.lineMap = lineMap;
+-            } else if (this.lineMap != lineMap) {
+-                throw new IllegalArgumentException("Source ranges must come from the same parse");
+-            }
+-        }
+-
+-        /**
+-         Removes an attribute slot and shifts following source ranges.
+-         */
+-        void removeAttributeRange(int index) {
+-            if (index < 0) return;
+-            int[] ranges = attrRanges;
+-            int removeIndex = attrNameStartIndex(index);
+-            if (removeIndex >= ranges.length) return;
+-
+-            int nextIndex = removeIndex + AttrRangeWidth;
+-            int shifted = ranges.length - nextIndex;
+-            if (shifted > 0)
+-                System.arraycopy(ranges, nextIndex, ranges, removeIndex, shifted);
+-            Arrays.fill(ranges, ranges.length - AttrRangeWidth, ranges.length, -1);
+-        }
+-
+-        /**
+-         Returns a copy whose source range arrays can mutate independently.
+-         */
+-        Spans copy() {
+-            Spans copy = new Spans();
+-            copy.lineMap = lineMap;
+-            copy.nodeStartPos = nodeStartPos;
+-            copy.nodeEndPos = nodeEndPos;
+-            copy.endTagStartPos = endTagStartPos;
+-            copy.endTagEndPos = endTagEndPos;
+-            copy.attrRanges = attrRanges.length == 0 ? UnsetAttrRanges : attrRanges.clone();
+-            return copy;
+-        }
+-
+-        /**
+-         Grows attribute range storage to hold the requested slot count.
+-         */
+-        private void ensureAttributeCapacity(int minLength) {
+-            if (attrRanges.length >= minLength) return;
+-            int oldLength = attrRanges.length;
+-            attrRanges = Arrays.copyOf(attrRanges, minLength);
+-            Arrays.fill(attrRanges, oldLength, attrRanges.length, -1);
+-        }
+-
+-        /**
+-         Creates a Range from stored offsets.
+-         */
+-        private Range range(int startPos, int endPos) {
+-            if (startPos == -1)
+-                return Range.Untracked;
+-            return new Range(lineMap, startPos, endPos);
+-        }
+-
+-        /**
+-         Maps an attribute slot to its stored name range start slot.
+-         */
+-        private static int attrNameStartIndex(int index) {
+-            return index * AttrRangeWidth;
+-        }
+-
+-        /**
+-         Maps an attribute slot to its stored value range start slot.
+-         */
+-        private static int attrValueStartIndex(int index) {
+-            return index * AttrRangeWidth + 2;
+-        }
+-
+-        @Override public boolean equals(Object o) {
+-            if (this == o) return true;
+-            if (o == null || getClass() != o.getClass()) return false;
+-            Spans spans = (Spans) o;
+-            return nodeStartPos == spans.nodeStartPos &&
+-                nodeEndPos == spans.nodeEndPos &&
+-                endTagStartPos == spans.endTagStartPos &&
+-                endTagEndPos == spans.endTagEndPos &&
+-                Arrays.equals(attrRanges, spans.attrRanges);
+-        }
+-
+-        @Override public int hashCode() {
+-            int result = Objects.hash(nodeStartPos, nodeEndPos, endTagStartPos, endTagEndPos);
+-            result = 31 * result + Arrays.hashCode(attrRanges);
+-            return result;
+-        }
+-    }
+-}
