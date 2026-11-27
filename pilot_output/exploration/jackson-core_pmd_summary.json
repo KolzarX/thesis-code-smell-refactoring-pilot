@@ -1,0 +1,24 @@
+{
+  "repository": "jackson-core",
+  "url": "https://github.com/FasterXML/jackson-core.git",
+  "commit_sha": "61fe015fcaf7cf842a976d37dbb39b2f1db295f3",
+  "build_system": "Maven",
+  "tests_passed": true,
+  "total_smells": 657,
+  "code_style": 540,
+  "design": 104,
+  "error_prone": 8,
+  "best_practices": 5,
+  "top_rules": {
+    "UnnecessaryModifier": 270,
+    "UselessParentheses": 234,
+    "CollapsibleIfStatements": 104,
+    "UnnecessaryFullyQualifiedName": 29,
+    "UnusedFormalParameter": 5,
+    "UnnecessarySemicolon": 4,
+    "EmptyCatchBlock": 4,
+    "AvoidBranchingStatementAsLastInLoop": 4,
+    "ForLoopShouldBeWhileLoop": 3
+  },
+  "notes": "Requires ASCII workspace path for JaCoCo agent; PMD XML succeeds despite legacy site-skin warning."
+}

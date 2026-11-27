@@ -1,0 +1,5 @@
+repository,url,commit_sha,build_system,tests_passed,total_smells,code_style,design,error_prone,best_practices,notes
+jsoup,https://github.com/jhy/jsoup.git,d90d57521d931db7bf7ee464a4c0a1a9293db088,Maven,True,101,88,8,4,1,Baseline pilot target; builds and passes tests cleanly on JDK 25.
+jackson-core,https://github.com/FasterXML/jackson-core.git,61fe015fcaf7cf842a976d37dbb39b2f1db295f3,Maven,True,657,540,104,8,5,Requires ASCII workspace path for JaCoCo agent; PMD XML succeeds despite legacy site-skin warning.
+gson,https://github.com/google/gson.git,d9b5079eaa4567219771bba6d04289cf45c7589b,Maven,False,0,0,0,0,0,Builds and passes tests cleanly; contains large classes (1000+ LOC) requiring method-level slicing.
+commons-lang,https://github.com/apache/commons-lang.git,657ebb3d9c17e02940a6c394eed48f45fa3ed547,Maven,True,0,0,0,0,0,Requires -Djacoco.skip=true on non-ASCII paths; pre-configured PMD profile yields 0 baseline smells.

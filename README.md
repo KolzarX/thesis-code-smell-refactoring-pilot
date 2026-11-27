@@ -1,6 +1,6 @@
 # Automated Code Smell Detection & Refactoring — Technical Pilot
 
-Reproducible baseline pipeline for building, testing, and extracting static analysis findings (PMD) from open-source Java repositories, developed as part of the diploma thesis preparation phase.
+Reproducible baseline pipeline and multi-repository evaluation for building, testing, and extracting static analysis findings (PMD) from open-source Java repositories, developed as part of the diploma thesis preparation phase.
 
 ## Prerequisites
 - **Java:** JDK 25 (Eclipse Temurin)
@@ -9,35 +9,37 @@ Reproducible baseline pipeline for building, testing, and extracting static anal
 - **Git**
 
 ## Repository Structure
-- `run_pilot.py`: End-to-end reproducible pipeline (`git checkout` -> `mvn clean test` -> `PMD 3.28.0` -> `JSON`/`CSV` export).
-- `pilot_output/`: Generated baseline artifacts from `jhy/jsoup`:
-  - `baseline_smells.csv`: Tabular list of all detected PMD violations (`file`, `rule`, `ruleset`, `priority`, `beginline`, `endline`, `description`).
-  - `baseline_smells.json`: Structured JSON report including repository URL, locked commit SHA, build/test status, total violation count, and detailed findings.
-  - `mvn_test_log.txt`: Full Maven compilation and JUnit test execution log.
+- `explore_repos.py`: Automated evaluation script across 4 candidate Java repositories (`jhy/jsoup`, `FasterXML/jackson-core`, `google/gson`, `apache/commons-lang`), recording locked commit SHAs, JUnit test execution status, and PMD 3.28.0 violation breakdowns.
+- `run_pilot.py`: End-to-end reproducible baseline pipeline on `jhy/jsoup` (`git checkout` -> `mvn clean test` -> `PMD 3.28.0` -> `JSON`/`CSV` export).
+- `pilot_output/`:
+  - `baseline_smells.csv` & `baseline_smells.json`: Line-level PMD findings for `jhy/jsoup` (101 findings across 35 source files).
+  - `mvn_test_log.txt`: Full Maven compilation and JUnit execution log for `jhy/jsoup`.
+  - `exploration/`: Verification artifacts for all 4 candidate repositories (`repositories_comparison.csv`, `repositories_comparison.json`, and per-repository `*_pmd_summary.json` files).
 - `prototypes/`: Early proof-of-concept scripts exploring closed-loop LLM refactoring verification (to be finalized in the main experimental phase).
 
-## How to Reproduce the Pilot Pipeline
+## How to Reproduce
 1. Clone this repository and navigate to its root directory:
    ```bash
    git clone <YOUR_GITHUB_REPO_URL>
    cd thesis-refactoring-pilot
-Execute the automated baseline script:
+
+Reproduce the 4-repository exploration artifacts:
+
+Bash
+python explore_repos.py
+Reproduce the detailed baseline extraction on jhy/jsoup:
 
 Bash
 python run_pilot.py
-The script automatically clones https://github.com/jhy/jsoup.git into jsoup_target/, checks out commit d90d57521d931db7bf7ee464a4c0a1a9293db088, runs the full JUnit test suite, executes maven-pmd-plugin:3.28.0:pmd, and writes all outputs to pilot_output/.
+This script clones https://github.com/jhy/jsoup.git into jsoup_target/, checks out commit d90d57521d931db7bf7ee464a4c0a1a9293db088, executes the full JUnit test suite, runs maven-pmd-plugin:3.28.0:pmd, and saves all outputs under pilot_output/.
 
-Summary of Baseline Findings (jhy/jsoup)
-Locked Commit: d90d57521d931db7bf7ee464a4c0a1a9293db088
+Summary of Pilot Findings
+Multi-Repository Exploration (JDK 25 / Maven / PMD 3.28.0):
 
-Build & JUnit Tests: Passed (mvn clean test)
+jhy/jsoup: Tests passed | 101 total smells (88 Code Style, 8 Design, 4 Error Prone, 1 Best Practices) — Selected for baseline pilot.
 
-Total PMD Violations: 101 across 35 Java source files
+FasterXML/jackson-core: Tests passed (requires ASCII workspace path for JaCoCo agent) | 657 total smells (540 Code Style, 104 Design, 8 Error Prone, 5 Best Practices).
 
-Code Style: 88 (87.1%)
+google/gson: Tests passed | 11 total smells across 4 core classes.
 
-Design: 8 (7.9%)
-
-Error Prone: 4 (4.0%)
-
-Best Practices: 1 (1.0%)
+apache/commons-lang: Tests passed with -Djacoco.skip=true | 0 smells under pre-configured pom.xml ruleset.

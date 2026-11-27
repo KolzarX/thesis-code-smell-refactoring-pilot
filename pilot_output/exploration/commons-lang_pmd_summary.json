@@ -1,0 +1,14 @@
+{
+  "repository": "commons-lang",
+  "url": "https://github.com/apache/commons-lang.git",
+  "commit_sha": "657ebb3d9c17e02940a6c394eed48f45fa3ed547",
+  "build_system": "Maven",
+  "tests_passed": true,
+  "total_smells": 0,
+  "code_style": 0,
+  "design": 0,
+  "error_prone": 0,
+  "best_practices": 0,
+  "top_rules": {},
+  "notes": "Requires -Djacoco.skip=true on non-ASCII paths; pre-configured PMD profile yields 0 baseline smells."
+}

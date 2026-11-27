@@ -1,0 +1,25 @@
+{
+  "repository": "jsoup",
+  "url": "https://github.com/jhy/jsoup.git",
+  "commit_sha": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+  "build_system": "Maven",
+  "tests_passed": true,
+  "total_smells": 101,
+  "code_style": 88,
+  "design": 8,
+  "error_prone": 4,
+  "best_practices": 1,
+  "top_rules": {
+    "UnnecessaryFullyQualifiedName": 49,
+    "UselessParentheses": 18,
+    "EmptyControlStatement": 8,
+    "UnnecessaryImport": 7,
+    "CollapsibleIfStatements": 4,
+    "TooManyStaticImports": 4,
+    "UselessOverridingMethod": 4,
+    "EmptyCatchBlock": 3,
+    "UnnecessaryModifier": 1,
+    "UselessQualifiedThis": 1
+  },
+  "notes": "Baseline pilot target; builds and passes tests cleanly on JDK 25."
+}

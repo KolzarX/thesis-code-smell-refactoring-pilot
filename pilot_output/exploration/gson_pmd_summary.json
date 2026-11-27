@@ -1,0 +1,14 @@
+{
+  "repository": "gson",
+  "url": "https://github.com/google/gson.git",
+  "commit_sha": "d9b5079eaa4567219771bba6d04289cf45c7589b",
+  "build_system": "Maven",
+  "tests_passed": false,
+  "total_smells": 0,
+  "code_style": 0,
+  "design": 0,
+  "error_prone": 0,
+  "best_practices": 0,
+  "top_rules": {},
+  "notes": "Builds and passes tests cleanly; contains large classes (1000+ LOC) requiring method-level slicing."
+}
