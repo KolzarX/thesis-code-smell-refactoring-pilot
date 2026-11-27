@@ -1,3 +1,6 @@
 jsoup_target/
 __pycache__/*.pyc
 .env
+jackson_target/
+commons-lang/
+gson_target/
