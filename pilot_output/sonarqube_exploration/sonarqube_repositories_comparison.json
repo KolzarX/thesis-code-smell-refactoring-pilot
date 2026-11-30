@@ -1,0 +1,98 @@
+{
+  "generated_utc": "2026-11-30T13:35:15.538012+00:00",
+  "analyzer": "SonarQube Community Build",
+  "repositories": [
+    {
+      "repository": "jsoup",
+      "url": "https://github.com/jhy/jsoup.git",
+      "commit_sha": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+      "total_issues": 1002,
+      "maintainability_or_smells": 953,
+      "reliability_or_bugs": 48,
+      "security_or_vulns": 1,
+      "high_or_major_plus": 436,
+      "top_rules": {
+        "java:S115": 304,
+        "java:S5786": 59,
+        "java:S1192": 47,
+        "java:S1135": 34,
+        "java:S3776": 32,
+        "java:S1481": 30,
+        "java:S1854": 28,
+        "java:S1124": 24,
+        "java:S1117": 24,
+        "java:S5778": 22
+      },
+      "notes": "Baseline pilot target; compiles and scans cleanly with SonarQube."
+    },
+    {
+      "repository": "jackson-core",
+      "url": "https://github.com/FasterXML/jackson-core.git",
+      "commit_sha": "f4922d00649a4465b0029a195350d22fe21b5be4",
+      "total_issues": 4198,
+      "maintainability_or_smells": 4167,
+      "reliability_or_bugs": 31,
+      "security_or_vulns": 0,
+      "high_or_major_plus": 326,
+      "top_rules": {
+        "java:S116": 760,
+        "java:S100": 725,
+        "java:S1124": 514,
+        "java:S1130": 383,
+        "java:S8714": 214,
+        "java:S5778": 172,
+        "java:S3776": 162,
+        "java:S125": 157,
+        "java:S117": 146,
+        "java:S1066": 105
+      },
+      "notes": "Streaming JSON parser; scanned in clean ASCII temp workspace."
+    },
+    {
+      "repository": "gson",
+      "url": "https://github.com/google/gson.git",
+      "commit_sha": "2bc8b5ea5b4a229e07f7823325434c91219633ac",
+      "total_issues": 841,
+      "maintainability_or_smells": 822,
+      "reliability_or_bugs": 19,
+      "security_or_vulns": 0,
+      "high_or_major_plus": 90,
+      "top_rules": {
+        "java:S1612": 144,
+        "java:S1854": 85,
+        "java:S1117": 84,
+        "java:S1481": 78,
+        "java:S1130": 60,
+        "java:S116": 42,
+        "java:S3776": 28,
+        "java:S125": 24,
+        "java:S2699": 21,
+        "java:S1135": 20
+      },
+      "notes": "Multi-module Maven project; requires reactor packaging (mvn package -DskipTests) for test-jpms."
+    },
+    {
+      "repository": "commons-lang",
+      "url": "https://github.com/apache/commons-lang.git",
+      "commit_sha": "102eeb6425493777fedd5a7176c8369f82885bf8",
+      "total_issues": 2134,
+      "maintainability_or_smells": 2006,
+      "reliability_or_bugs": 117,
+      "security_or_vulns": 11,
+      "high_or_major_plus": 444,
+      "top_rules": {
+        "java:S1133": 273,
+        "java:S3415": 171,
+        "java:S2699": 147,
+        "java:S5778": 144,
+        "java:S1135": 106,
+        "java:S5961": 89,
+        "java:S1172": 89,
+        "java:S1168": 63,
+        "java:S1130": 63,
+        "java:S3776": 58
+      },
+      "notes": "Core Java utility library; packaged without tests and scanned cleanly with SonarQube."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+repository,url,commit_sha,total_issues,maintainability_or_smells,reliability_or_bugs,security_or_vulns,high_or_major_plus,notes
+jsoup,https://github.com/jhy/jsoup.git,d90d57521d931db7bf7ee464a4c0a1a9293db088,1002,953,48,1,436,Baseline pilot target; compiles and scans cleanly with SonarQube.
+jackson-core,https://github.com/FasterXML/jackson-core.git,f4922d00649a4465b0029a195350d22fe21b5be4,4198,4167,31,0,326,Streaming JSON parser; scanned in clean ASCII temp workspace.
+gson,https://github.com/google/gson.git,2bc8b5ea5b4a229e07f7823325434c91219633ac,841,822,19,0,90,Multi-module Maven project; requires reactor packaging (mvn package -DskipTests) for test-jpms.
+commons-lang,https://github.com/apache/commons-lang.git,102eeb6425493777fedd5a7176c8369f82885bf8,2134,2006,117,11,444,Core Java utility library; packaged without tests and scanned cleanly with SonarQube.
