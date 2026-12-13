@@ -1,0 +1,22 @@
+repository,smell_category,rule,priority,file,class,method,beginline,endline,description
+junit-team/junit4,God Class (TooManyMethods),TooManyMethods,3,src\main\java\junit\framework\Assert.java,Assert,,9,9,"This class has too many methods, consider refactoring it."
+junit-team/junit4,God Class (TooManyMethods),TooManyMethods,3,src\main\java\junit\framework\TestCase.java,TestCase,,77,77,"This class has too many methods, consider refactoring it."
+junit-team/junit4,God Class,GodClass,3,src\main\java\junit\runner\BaseTestRunner.java,BaseTestRunner,,29,29,"Possible God Class (WMC=59, ATFD=7, TCC=0.739%)"
+junit-team/junit4,God Class (TooManyMethods),TooManyMethods,3,src\main\java\junit\runner\BaseTestRunner.java,BaseTestRunner,,29,29,"This class has too many methods, consider refactoring it."
+junit-team/junit4,Long Method,NcssCount,3,src\main\java\junit\runner\BaseTestRunner.java,BaseTestRunner,getTest,95,95,The method 'getTest(String)' has a NCSS line count of 35.
+junit-team/junit4,Complex Method,CyclomaticComplexity,3,src\main\java\junit\runner\BaseTestRunner.java,BaseTestRunner,getTest,95,95,The method 'getTest(String)' has a cyclomatic complexity of 10.
+junit-team/junit4,Complex Method,CyclomaticComplexity,3,src\main\java\junit\textui\TestRunner.java,TestRunner,start,152,152,The method 'start(String[])' has a cyclomatic complexity of 11.
+junit-team/junit4,Complex Method,CyclomaticComplexity,3,src\main\java\org\junit\Assert.java,Assert,,25,25,The class 'Assert' has a total cyclomatic complexity of 111 (highest 6).
+junit-team/junit4,God Class (TooManyMethods),TooManyMethods,3,src\main\java\org\junit\Assert.java,Assert,,25,25,"This class has too many methods, consider refactoring it."
+junit-team/junit4,High Cognitive Complexity,CognitiveComplexity,3,src\main\java\org\junit\experimental\categories\Categories.java,Categories.CategoryFilter,hasCorrectCategoryAnnotation,219,219,"The method 'hasCorrectCategoryAnnotation(Description)' has a cognitive complexity of 16, current threshold is 15"
+junit-team/junit4,High Cognitive Complexity,CognitiveComplexity,3,src\main\java\org\junit\internal\ComparisonCriteria.java,ComparisonCriteria,arrayEquals,31,31,"The method 'arrayEquals(String, Object, Object, boolean)' has a cognitive complexity of 25, current threshold is 15"
+junit-team/junit4,Complex Method,CyclomaticComplexity,3,src\main\java\org\junit\internal\ComparisonCriteria.java,ComparisonCriteria,arrayEquals,31,31,"The method 'arrayEquals(String, Object, Object, boolean)' has a cyclomatic complexity of 20."
+junit-team/junit4,God Class,GodClass,3,src\main\java\org\junit\rules\TemporaryFolder.java,TemporaryFolder,,45,45,"Possible God Class (WMC=56, ATFD=12, TCC=7.500%)"
+junit-team/junit4,Complex Method,CyclomaticComplexity,3,src\main\java\org\junit\rules\TemporaryFolder.java,TemporaryFolder,newFolder,187,187,The method 'newFolder(String[])' has a cyclomatic complexity of 14.
+junit-team/junit4,Complex Method,CyclomaticComplexity,3,src\main\java\org\junit\rules\TemporaryFolder.java,TemporaryFolder,createTemporaryFolderIn,235,235,The method 'createTemporaryFolderIn(File)' has a cyclomatic complexity of 10.
+junit-team/junit4,High Cognitive Complexity,CognitiveComplexity,3,src\main\java\org\junit\runner\JUnitCommandLineParseResult.java,JUnitCommandLineParseResult,parseOptions,53,53,"The method 'parseOptions(String[])' has a cognitive complexity of 21, current threshold is 15"
+junit-team/junit4,God Class,GodClass,3,src\main\java\org\junit\runners\BlockJUnit4ClassRunner.java,BlockJUnit4ClassRunner,,63,63,"Possible God Class (WMC=53, ATFD=18, TCC=0.000%)"
+junit-team/junit4,God Class (TooManyMethods),TooManyMethods,3,src\main\java\org\junit\runners\BlockJUnit4ClassRunner.java,BlockJUnit4ClassRunner,,63,63,"This class has too many methods, consider refactoring it."
+junit-team/junit4,God Class,GodClass,3,src\main\java\org\junit\runners\ParentRunner.java,ParentRunner,,66,66,"Possible God Class (WMC=69, ATFD=12, TCC=5.303%)"
+junit-team/junit4,God Class (TooManyMethods),TooManyMethods,3,src\main\java\org\junit\runners\ParentRunner.java,ParentRunner,,66,66,"This class has too many methods, consider refactoring it."
+junit-team/junit4,God Class,GodClass,3,src\main\java\org\junit\runners\model\TestClass.java,TestClass,,31,31,"Possible God Class (WMC=56, ATFD=21, TCC=15.667%)"

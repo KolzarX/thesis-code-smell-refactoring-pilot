@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Thesis Structural Code Smells Ruleset"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.net/ruleset_2_0_0.xsd">
+
+    <description>Unified PMD 7 ruleset targeting 5 structural code smells: Long Method, High Cognitive Complexity, Complex Method, Long Parameter List, and God Class.</description>
+
+    <!-- 1. Long Method (Non-Commenting Source Statements >= 35) -->
+    <rule ref="category/java/design.xml/NcssCount">
+        <properties>
+            <property name="methodReportLevel" value="35" />
+            <property name="classReportLevel" value="500" />
+        </properties>
+    </rule>
+
+    <!-- 2. High Cognitive Complexity (>= 15) -->
+    <rule ref="category/java/design.xml/CognitiveComplexity">
+        <properties>
+            <property name="reportLevel" value="15" />
+        </properties>
+    </rule>
+
+    <!-- 3. Complex Method (Cyclomatic Complexity >= 10) -->
+    <rule ref="category/java/design.xml/CyclomaticComplexity">
+        <properties>
+            <property name="methodReportLevel" value="10" />
+            <property name="classReportLevel" value="80" />
+        </properties>
+    </rule>
+
+    <!-- 4. Long Parameter List (> 5 formal parameters) -->
+    <rule name="LongParameterList"
+          language="java"
+          message="Method has more than 5 parameters (Long Parameter List)"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Detects Java methods declaring more than 5 formal parameters.</description>
+        <priority>3</priority>
+        <properties>
+            <property name="xpath">
+                <value>
+<![CDATA[
+//MethodDeclaration/FormalParameters[count(FormalParameter) > 5]
+]]>
+                </value>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- 5. God Class & High Method Count -->
+    <rule ref="category/java/design.xml/GodClass" />
+    <rule ref="category/java/design.xml/TooManyMethods">
+        <properties>
+            <property name="maxmethods" value="20" />
+        </properties>
+    </rule>
+
+</ruleset>

@@ -1,0 +1,26 @@
+case_id,structure,java_files,note
+51,origin/refactored,modify.java; origin.java; refactored_code.java; v2.java,1. Encapsulation of Row Specification Logic into a Dedicated Class (RowSpecBuilder)
+52,origin/refactored,TreeToolController.java; modify.java; origin.java; refactored_code.java,1. Separation into Controller Methods
+53,origin/refactored,SeedService.java; TreeToolController.java; origin.java; refactored_code.java,1. Introduction of Service Classes
+54,origin/refactored,CameraService.java; CameraService.java; RenderManager.java; RenderManager.java; RenderSetupService.java; RenderSetupService.java; modify.java; origin.java; refactored_code.java,1. Service Class Extraction
+55,origin/refactored,modify.java; origin.java; refactored_code.java; v2.java,Encapsulating State Management in a Single Class:
+56,origin/refactored,gpt=origin.java; refactored.java,The changes were made to address the Feature Envy code smell. This smell arises when a method excessively uses data from
+57,origin/refactored,fullcode.java; gpt.java; origin.java; refactored.java; v2.java,The original code has a Feature Envy smell because the `processFormSubmission` method in the Controller class is overly 
+58,origin/refactored,fullcode.java; gpt.java; origin.java; refactored.java; v2.java,"The code smell ""Feature Envy"" was present in the initial code as the method `getAuthenticatedUser` was heavily interacti"
+59,origin/refactored,gpt.java; origin.java; refactored.java,"The original code suffered from the ""Feature Envy"" code smell because the method `doUpdates` in the class was excessivel"
+60,origin/refactored,fullcode.java; gpt.java; origin.java; refactored.java; v2.java,"The initial code has a method that is doing too much. It's calculating the positions of the vertices of the triangle, as"
+61,origin/refactored,fullcode.java; gpt.java; origin.java; refactored.java,"The changes were made to address the code smell of ""Feature Envy"". This smell arises when a method excessively uses data"
+62,origin/refactored,fullcode.java; gpt.java; origin.java; refactored.java,"The original code demonstrated a code smell known as Feature Envy, where a method relies heavily on data from another cl"
+63,origin/refactored,gpt.java; origin.java; refactored.java; v2.java,The original code exhibits the Feature Envy code smell because the `resolveService` method is directly manipulating the 
+64,origin/refactored,gpt.java; origin.java; refactored.java,"The original `renderTriangleGouraud` method exhibited the code smell of ""Long Method,"" where a method does more than one"
+65,origin/refactored,gpt.java; origin.java; refactored.java,The main issue with the original code was that it was doing too much in a single method. It was checking if the object i
+66SimpleBookmark,before/after,ActionCreator.java; SimpleBookmark.java; SimpleBookmark.java,
+67AttachmentWebHandler,before/after,AttachmentWebHandler.java; AttachmentWebHandler.java; SearchAttachmentProcessor.java,
+68Routine,before/after,Routine.java; Routine.java; RoutineManager.java,
+69StatementDML,before/after,ConstraintHandler.java; ReferentialActionsPerformer.java; StatementDML.java; StatementDML.java,
+70Encoder,before/after,Encoder.java; Encoder.java; QRCodeEncoder.java,
+71RegionServerMetrics,before/after,HFileMetrics.java; HLogMetrics.java; MetricsUpdater.java; RegionServerMetrics.java; RegionServerMetrics.java,
+72IndexAVL,before/after,IndexAVL.java; IndexAVL.java; NodeComparator.java,
+73InternetSlideshows,before/after,InternetSlideshows.java; InternetSlideshows.java; PageContentFetcher.java; PhotoDescriptionCreator.java; XmlParser.java,
+74RemoteHTable,before/after,RemoteHTable.java; RemoteHTable.java; RowSpecBuilder.java,
+75Raster,before/after,Raster.java; Raster.java; Vertex.java,

@@ -1,0 +1,6 @@
+repository,ecosystem,commit,build_status,total_structural_smells,long_method_ncss,cognitive_complexity,complex_method_cyclomatic,long_parameter_list,god_class
+apache/commons-math,Apache,7d1ee8001f7f,PASS,704,160,171,227,84,62
+apache/commons-codec,Apache,7198d700eb97,PASS,130,27,28,47,8,20
+eclipse-collections/eclipse-collections,Eclipse,169beb21cd49,PASS,934,50,155,183,239,307
+checkstyle/checkstyle,Benchmark (REFINE),2e146b009084,PASS,190,8,39,72,3,68
+junit-team/junit4,Benchmark (REFINE / Lit.),890f3c972647,PASS,21,1,3,6,0,11

@@ -1,0 +1,62 @@
+[
+  {
+    "repository": "apache/commons-math",
+    "ecosystem": "Apache",
+    "commit": "7d1ee8001f7f",
+    "build_status": "PASS",
+    "total_structural_smells": 704,
+    "long_method_ncss": 160,
+    "cognitive_complexity": 171,
+    "complex_method_cyclomatic": 227,
+    "long_parameter_list": 84,
+    "god_class": 62
+  },
+  {
+    "repository": "apache/commons-codec",
+    "ecosystem": "Apache",
+    "commit": "7198d700eb97",
+    "build_status": "PASS",
+    "total_structural_smells": 130,
+    "long_method_ncss": 27,
+    "cognitive_complexity": 28,
+    "complex_method_cyclomatic": 47,
+    "long_parameter_list": 8,
+    "god_class": 20
+  },
+  {
+    "repository": "eclipse-collections/eclipse-collections",
+    "ecosystem": "Eclipse",
+    "commit": "169beb21cd49",
+    "build_status": "PASS",
+    "total_structural_smells": 934,
+    "long_method_ncss": 50,
+    "cognitive_complexity": 155,
+    "complex_method_cyclomatic": 183,
+    "long_parameter_list": 239,
+    "god_class": 307
+  },
+  {
+    "repository": "checkstyle/checkstyle",
+    "ecosystem": "Benchmark (REFINE)",
+    "commit": "2e146b009084",
+    "build_status": "PASS",
+    "total_structural_smells": 190,
+    "long_method_ncss": 8,
+    "cognitive_complexity": 39,
+    "complex_method_cyclomatic": 72,
+    "long_parameter_list": 3,
+    "god_class": 68
+  },
+  {
+    "repository": "junit-team/junit4",
+    "ecosystem": "Benchmark (REFINE / Lit.)",
+    "commit": "890f3c972647",
+    "build_status": "PASS",
+    "total_structural_smells": 21,
+    "long_method_ncss": 1,
+    "cognitive_complexity": 3,
+    "complex_method_cyclomatic": 6,
+    "long_parameter_list": 0,
+    "god_class": 11
+  }
+]
