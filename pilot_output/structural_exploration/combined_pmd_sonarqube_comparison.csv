@@ -1,0 +1,6 @@
+repository,ecosystem,ncloc,pmd_total,sonar_total,pmd_long_method,sonar_long_method,pmd_cognitive,sonar_cognitive,pmd_complex,sonar_complex,pmd_long_param,sonar_long_param,pmd_god_class,sonar_god_class
+apache/commons-math,Apache,69829,704,613,160,210,171,153,227,133,84,70,62,47
+apache/commons-codec,Apache,11835,130,108,27,31,28,25,47,30,8,8,20,14
+eclipse-collections/eclipse-collections,Eclipse,157230,934,723,50,125,155,124,183,39,239,183,307,252
+checkstyle/checkstyle,Benchmark (REFINE),57621,190,136,8,42,39,23,72,15,3,6,68,50
+junit-team/junit4,Benchmark (REFINE / Lit.),11449,21,17,1,4,3,3,6,1,0,0,11,9

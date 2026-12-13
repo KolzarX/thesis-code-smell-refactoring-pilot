@@ -1,0 +1,72 @@
+[
+  {
+    "repository": "apache/commons-math",
+    "ecosystem": "Apache",
+    "commit": "7d1ee8001f7f",
+    "ncloc": 69829,
+    "classes": 757,
+    "methods": 5232,
+    "sonar_total_structural": 613,
+    "sonar_long_method_S138": 210,
+    "sonar_cognitive_S3776": 153,
+    "sonar_complex_method_S1541": 133,
+    "sonar_long_param_S107": 70,
+    "sonar_god_class_S6539_S1448": 47
+  },
+  {
+    "repository": "apache/commons-codec",
+    "ecosystem": "Apache",
+    "commit": "7198d700eb97",
+    "ncloc": 11835,
+    "classes": 130,
+    "methods": 1176,
+    "sonar_total_structural": 108,
+    "sonar_long_method_S138": 31,
+    "sonar_cognitive_S3776": 25,
+    "sonar_complex_method_S1541": 30,
+    "sonar_long_param_S107": 8,
+    "sonar_god_class_S6539_S1448": 14
+  },
+  {
+    "repository": "eclipse-collections/eclipse-collections",
+    "ecosystem": "Eclipse",
+    "commit": "169beb21cd49",
+    "ncloc": 157230,
+    "classes": 1293,
+    "methods": 20224,
+    "sonar_total_structural": 723,
+    "sonar_long_method_S138": 125,
+    "sonar_cognitive_S3776": 124,
+    "sonar_complex_method_S1541": 39,
+    "sonar_long_param_S107": 183,
+    "sonar_god_class_S6539_S1448": 252
+  },
+  {
+    "repository": "checkstyle/checkstyle",
+    "ecosystem": "Benchmark (REFINE)",
+    "commit": "2e146b009084",
+    "ncloc": 57621,
+    "classes": 591,
+    "methods": 5470,
+    "sonar_total_structural": 136,
+    "sonar_long_method_S138": 42,
+    "sonar_cognitive_S3776": 23,
+    "sonar_complex_method_S1541": 15,
+    "sonar_long_param_S107": 6,
+    "sonar_god_class_S6539_S1448": 50
+  },
+  {
+    "repository": "junit-team/junit4",
+    "ecosystem": "Benchmark (REFINE / Lit.)",
+    "commit": "890f3c972647",
+    "ncloc": 11449,
+    "classes": 274,
+    "methods": 1484,
+    "sonar_total_structural": 17,
+    "sonar_long_method_S138": 4,
+    "sonar_cognitive_S3776": 3,
+    "sonar_complex_method_S1541": 1,
+    "sonar_long_param_S107": 0,
+    "sonar_god_class_S6539_S1448": 9
+  }
+]

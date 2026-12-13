@@ -1,0 +1,6 @@
+repository,ecosystem,commit,ncloc,classes,methods,sonar_total_structural,sonar_long_method_S138,sonar_cognitive_S3776,sonar_complex_method_S1541,sonar_long_param_S107,sonar_god_class_S6539_S1448
+apache/commons-math,Apache,7d1ee8001f7f,69829,757,5232,613,210,153,133,70,47
+apache/commons-codec,Apache,7198d700eb97,11835,130,1176,108,31,25,30,8,14
+eclipse-collections/eclipse-collections,Eclipse,169beb21cd49,157230,1293,20224,723,125,124,39,183,252
+checkstyle/checkstyle,Benchmark (REFINE),2e146b009084,57621,591,5470,136,42,23,15,6,50
+junit-team/junit4,Benchmark (REFINE / Lit.),890f3c972647,11449,274,1484,17,4,3,1,0,9
